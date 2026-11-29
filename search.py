@@ -10,3 +10,5 @@ def whoosh_search(query_keywords: List[str], index_dir: str = "indexdir"):
         results = searcher.search(query)
         print(results)
         print("Found", len(results), "pages containing the keyword(s).")
+        return [result['url'] for result in results]
+    

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Search Engine</title>
+    </head>
+    <body>
+        <h1>Search Results</h1>
+        <p>Query: {{q}}</p>
+        <p>Results:</p>
+        <ul>
+            {% for result in results %}
+            <li><a href="{{result}}">{{result}}</a></li>
+            {% endfor %}
+        </ul>
+    </body>
+</html>
