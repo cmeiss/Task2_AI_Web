@@ -10,8 +10,8 @@
         <ul>
             {% for url, title, teaser in results %}
             <li>
-                <a href="{{url}}">{{title}}</a>
-                <p>{{teaser}}</p>
+                <a href="{{url}}">{{url}}</a>
+                <p>{{teaser|safe}}</p>
             </li>
             {% endfor %}
         </ul>

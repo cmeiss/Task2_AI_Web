@@ -1,18 +1,25 @@
-from crawler import crawl
+from flask import Flask, request, render_template
 from search import whoosh_search
 
-# ROOT_URL = "https://info.cern.ch/hypertext/WWW"
-# SERVER_ADDRESS = "info.cern.ch/hypertext/WWW"
-ROOT_URL = "https://mic-lab.de/"
-SERVER_ADDRESS = "mic-lab.de"
-INDEX_DIR = "indexdir"
+app = Flask(__name__)
+
+@app.route("/")
+def start():
+    return render_template('start.html')
+
+
+@app.route("/search")
+def results():
+    q = request.args['q']
+    urls, titles, teasers = whoosh_search(q, "indexdir")  # Call the search function to get actual results
+    # Display titles, urls, and teaser text
+    # NOTE: title is currently displayed automatically as the "name" of the URL if I put
+    # <a href="{{url}}">{{url}}</a>
+    # but NOT if I put <a href="{{url}}">{{title}}</a>???
+    # TODO: currently cannot follow urls get "404 not found on server"
+    return render_template('deep_search.html', q=q, results=zip(titles,urls,teasers))
+
+
 
 if __name__ == "__main__":
-    crawl(ROOT_URL, SERVER_ADDRESS, INDEX_DIR)
-
-    query = input("Enter your search: ")        #get search keywords from user
-    # whoosh_search(query, INDEX_DIR)
-    urls, titles, teasers = whoosh_search(query, INDEX_DIR) 
-    for url, title, teaser in zip(urls, titles, teasers):
-        print(f"{title} - {url}:")
-        print(teaser)
+    app.run(debug=True)
