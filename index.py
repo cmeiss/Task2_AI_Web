@@ -22,6 +22,6 @@ def update_index(soup, target_url, index_dir: str = "indexdir"):
     text = soup.get_text(separator=" ", strip=True)  # get the text content of the page
     title = soup.title.string if soup.title else ""
 
-    # use update instead of add to avoid duplicates
+    # Overwrite content of existing urls to avoid duplicates
     writer.update_document(url=target_url, title=title, content=text)
     writer.commit()
