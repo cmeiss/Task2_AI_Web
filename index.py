@@ -5,7 +5,7 @@ from whoosh.fields import *
 
 def get_schema():
   # TODO: do not know if this is right at all, seems very odd
-  return Schema(url=ID(unique=True, stored=True), content=TEXT(stored=True))
+  return Schema(url=ID(unique=True, stored=True), title=TEXT(stored=True), content=TEXT(stored=True))
 
 
 def update_index(soup, target_url, index_dir: str = "indexdir"):
@@ -17,9 +17,11 @@ def update_index(soup, target_url, index_dir: str = "indexdir"):
     else:
         ix = index.open_dir(index_dir)
     writer = ix.writer()
-
+    
     # Update index
     text = soup.get_text(separator=" ", strip=True)  # get the text content of the page
+    title = soup.title.string if soup.title else ""
 
-    writer.add_document(url=target_url, content=text)
+    # use update instead of add to avoid duplicates
+    writer.update_document(url=target_url, title=title, content=text)
     writer.commit()
