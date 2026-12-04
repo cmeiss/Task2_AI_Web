@@ -38,7 +38,7 @@ def crawl(root: str, server: str = None, index_dir: str = "indexdir"):
                 target = target.rstrip("/")
                 if target not in visited and target not in agenda:  # only add the link to the agenda if it hasn't been visited yet
                     agenda.append(target)           # add the link to the agenda to make sure it gets crawled later
-
-    # NOTE: moved this outside of agenda loop
+        update_index(soup, url, index_dir)
+        
     print("Crawling finished. Visited", len(visited), "pages.")
-    update_index(soup, url, index_dir)
+
