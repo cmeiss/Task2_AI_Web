@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Search Engine</title>
+    </head>
+    <body>
+        <h1>Search Results</h1>
+        <p>Query: {{q}}</p>
+        <p>Results:</p>
+        <ul>
+            {% for title, url, teaser in results %}
+            <li>
+                <a href="{{url}}">{{title}}</a>
+                <p>{{teaser|safe}}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <button onclick="location.href='/'">
+            Return to search
+        </button>
+        
+    </body>
+</html>

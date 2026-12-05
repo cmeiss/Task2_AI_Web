@@ -6,6 +6,7 @@ from urllib.parse import urldefrag, urljoin
 from index import update_index
 
 def crawl(root: str, server: str = None, index_dir: str = "indexdir"):
+    print("Crawling...")
     agenda = [root] # pages that need to be crawled
     visited = set() # pages that have already been crawled
     if not server:
@@ -25,7 +26,6 @@ def crawl(root: str, server: str = None, index_dir: str = "indexdir"):
             timeout=15,
         )
         # Check the status code and skip if not 200 OK or not HTML
-        print("Get", r.status_code, r.url)
         if r.status_code !=200 or "text/html" not in r.headers.get("Content-Type", ""):
             continue
 
@@ -34,9 +34,11 @@ def crawl(root: str, server: str = None, index_dir: str = "indexdir"):
             # Get the absolute URL of the link, and remove any fragment (the part after #)
             target, _ = urldefrag(urljoin(r.url, link["href"]))
             if (target.startswith(f"https://{server}/")):       #check that link is on the same server
+                # Also remove last "/" from url to avoid crawling twice
+                target = target.rstrip("/")
                 if target not in visited and target not in agenda:  # only add the link to the agenda if it hasn't been visited yet
-                    print("Adding ", target)
                     agenda.append(target)           # add the link to the agenda to make sure it gets crawled later
-        
-        print("Crawling finished. Visited", len(visited), "pages.")
         update_index(soup, url, index_dir)
+        
+    print("Crawling finished. Visited", len(visited), "pages.")
+
