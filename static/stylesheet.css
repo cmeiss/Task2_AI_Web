@@ -1,0 +1,31 @@
+.header {
+    padding: 20px;
+    text-align: center;
+    background: blue;
+    color: white;
+    font-size: 30px;
+}
+
+.search-form {
+    margin: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.search-results {
+    margin: 20px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.footer {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    background: lightgray;
+    color: black;
+    font-size: 12px;
+}

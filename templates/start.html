@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Search Engine</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='stylesheet.css') }}">
     </head>
+    
     <body>
-        <h1>Enter your search query:</h1>
-        <form action='search' method='get'>
-            <input name='q' type='text'><br><br>
-            <input type="submit" value="Submit">
-        </form>       
+        <div class="header">
+            <h1>Search Engine for xxx</h1>
+        </div>
+        <div class="search-form">
+            <h1>Enter your search query:</h1>
+            <form action='search' method='get'>
+                <input name='q' type='text'><br><br>
+                <input type="submit" value="Submit">
+            </form>
+        </div>  
+        <div class="footer">
+            <p>AI and the Web - Task 2</p>
+            <p>Universität Osnabrück - WS 2026/27 - Marieke-Kristin Schmiesing & Cornelia Meiss</p>
+        </div>             
     </body>
 </html>
