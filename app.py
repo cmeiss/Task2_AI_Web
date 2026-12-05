@@ -12,6 +12,7 @@ def start():
 def results():
     q = request.args['q']
     urls, titles, teasers = whoosh_search(q, "indexdir")  # Call the search function to get actual results
+    print(zip(titles, urls, teasers))  # Debugging: print the zipped results to console
     # Display titles, urls, and teaser text
     # NOTE: title is currently displayed automatically as the "name" of the URL if I put
     # <a href="{{url}}">{{url}}</a>
