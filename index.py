@@ -4,12 +4,11 @@ from whoosh.fields import *
 
 
 def get_schema():
-  # TODO: do not know if this is right at all, seems very odd
   return Schema(url=ID(unique=True, stored=True), title=TEXT(stored=True), content=TEXT(stored=True))
 
 
 def update_index(soup, target_url, index_dir: str = "indexdir"):
-    # Create index if it does not already exist, open otherwise
+    # Create index if it does not already exist, open existing index otherwise
     os.makedirs(index_dir, exist_ok=True)
     if not index.exists_in(index_dir):
         schema = get_schema()
@@ -19,7 +18,7 @@ def update_index(soup, target_url, index_dir: str = "indexdir"):
     writer = ix.writer()
     
     # Update index
-    text = soup.get_text(separator=" ", strip=True)  # get the text content of the page
+    text = soup.get_text(separator=" ", strip=True)  # Get the text content of the page
     title = soup.title.string if soup.title else ""
 
     # Overwrite content of existing urls to avoid duplicates
