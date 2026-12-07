@@ -7,7 +7,7 @@ Constructs a simple search engine with four components:
 - user frontend
 
 ## Quickstart
-Create and activate a new Python environment then run 
+Create and activate a new Python environment. Then run: 
 ```bash
 # conda (or any pip)
 pip install -r requirements.txt
@@ -15,14 +15,16 @@ pip install -r requirements.txt
 # uv
 uv pip install -r requirements.txt
 ```
-After installing the requirements, first start the crawler by running
+After installing the requirements, first start the crawler:
 ```bash
 python build_index.py
 ```
 
-To change the page being crawled, modify `ROOT_URL` at the top of that file (for a shorter runtime, also enter the corresponding `SERVER_ADDRESS`). If you change the page being crawled after having run the crawler, make sure to delete the existing `indexdir`.
+To change the page being crawled, modify `ROOT_URL` at the top of that file (for a shorter runtime, also enter the corresponding `SERVER_ADDRESS`). 
 
-Then start the enigne by running
+If you change the page being crawled after having run the crawler, please make sure to delete the existing `indexdir`.
+
+Then start the engine:
 ```bash
 flask --app search_engine run
 ```
@@ -33,17 +35,17 @@ Given a start URL, this crawler crawls all reachable HTML pages on a single serv
 
 ## Index
 Using the crawled URLs, we create an index dictionary, where each URL is mapped to the page title and its full content. 
-Start the crawler to build or update the index by running
+To build or update the index, start the crawler; please run:
 ```bash
 python build_index.py
 ```
 
 ## Search
-The user is then asked for a search term. They get a list of links, with the website's title and a teaser of the context in which the search term occured on the page. For the user to receive more relevant results, we use BMF25F scoring -- if a search term occurs in the title of the page, it is ranked higher in the results, than if it occurs in the teaser, which is again ranked higher than if it occurs in the content.
+You are then asked for a search term. You get a list of links, with the website's title and a teaser of the context in which the search term occured on the page. For you to receive more relevant results, we use BMF25F scoring. In addition, if a search term occurs in the title of the page, it is ranked higher in the results than if it occurs in the teaser, a search term occuring in the teaser is in turn ranked higher than if it occurs in the content.
 
 ## App
-The search engine is built using flask and it consists of two pages: A starting page, containing the search bar and a results page, where titles, urls, and teaser texts are displayed after a search.
-To start the app, please run
+The search engine is built using Flask and it consists of two pages: A starting page, containing the search bar and a results page, where titles, URLs, and teaser texts are displayed after a search.
+To start the app, please run:
 ```bash
 flask --app search_engine run
 ```
@@ -59,7 +61,7 @@ Task2_AI_Web/
 ├── search.py                  # Contains query parser and search algorithm
 │
 ├── build_index.py             # Main entry point to start crawler
-├── app.py                     # Main entry point containing search engine
+├── search_engine.py           # Main entry point containing search engine
 │
 ├── indexdir/                  # Directory for index files created by whoosh 
 ├── static/                    # Directory containing style sheet for engine
