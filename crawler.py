@@ -7,10 +7,10 @@ from index import update_index
 
 def crawl(root: str, server: str = None, index_dir: str = "indexdir"):
     print("Crawling...")
-    agenda = [root] # pages that need to be crawled
-    visited = set() # pages that have already been crawled
+    agenda = [root] # Pages that need to be crawled
+    visited = set() # Pages that have already been crawled
     if not server:
-        server = root.split("/")[2]     # the server that is being crawled -- works well but takes very long because it finds a lot of pages
+        server = root.split("/")[2]     # The server that is being crawled -- works well but takes very long because it finds a lot of pages
 
     while agenda:
         url = agenda.pop()
@@ -31,13 +31,13 @@ def crawl(root: str, server: str = None, index_dir: str = "indexdir"):
 
         soup = BeautifulSoup(r.content, "html.parser")
         for link in soup.select("a[href]"):
-            # Get the absolute URL of the link, and remove any fragment (the part after #)
+            # Get the absolute URL of the link, and remove any fragment (the part after #) and last "/"
             target, _ = urldefrag(urljoin(r.url, link["href"]))
-            if (target.startswith(f"https://{server}/")):       #check that link is on the same server
-                # Also remove last "/" from url to avoid crawling twice
-                target = target.rstrip("/")
-                if target not in visited and target not in agenda:  # only add the link to the agenda if it hasn't been visited yet
-                    agenda.append(target)           # add the link to the agenda to make sure it gets crawled later
+            target = target.rstrip("/")
+            if (target.startswith(f"https://{server}/")):       # Check that link is on the same server
+                # Add links yet to be visited and not already in agenda to agenda to make sure they get crawled later
+                if target not in visited and target not in agenda:  
+                    agenda.append(target)          
         update_index(soup, url, index_dir)
         
     print("Crawling finished. Visited", len(visited), "pages.")
