@@ -41,7 +41,7 @@ python build_index.py
 ```
 
 ## Search
-You are then asked for a search term. You get a list of links, with the website's title and a teaser of the context in which the search term occured on the page. For you to receive more relevant results, we use BMF25F scoring. In addition, if a search term occurs in the title of the page, it is ranked higher in the results than if it occurs in the teaser, a search term occuring in the teaser is in turn ranked higher than if it occurs in the content.
+You are then asked for a search term. You get a list of links, with the website's title and a teaser of the context in which the search term occured on the page. For you to receive more relevant results, we use BMF25F scoring. Within BMF25 scoring, we give higher relevance to a search term occurring in the title of the page than if it occurs in the teaser, a search term occuring in the teaser is in turn ranked higher than if it occurs in the content.
 
 ## App
 The search engine is built using Flask and it consists of two pages: A starting page, containing the search bar and a results page, where titles, URLs, and teaser texts are displayed after a search.
