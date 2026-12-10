@@ -10,14 +10,14 @@ def crawl(root: str, server: str = None, index_dir: str = "indexdir"):
     agenda = [root] # Pages that need to be crawled
     visited = set() # Pages that have already been crawled
     if not server:
-        server = root.split("/")[2]     # The server that is being crawled -- works well but takes very long because it finds a lot of pages
+        server = root.split("/")[2]     # The server that is being crawled 
 
     while agenda:
         url = agenda.pop()
-        if url in visited: 
+        if url in visited:              #check if URL has already been visited, if yes, skip to next URL in agenda
             continue
 
-        visited.add(url)
+        visited.add(url)                #add the URL to the visited set
 
         # Get the page
         r = requests.get(
