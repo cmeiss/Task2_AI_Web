@@ -1,6 +1,7 @@
 # Task2_AI_Web: Search Engine
 
 **Submitted by:** Marieke-Kristin Schmiesing, Cornelia Meiss
+
 **Seminar:** Artificial Intelligence and the web, Universität Osnabrück, WiSe2026/27
 
 Constructs a simple search engine with four components:
